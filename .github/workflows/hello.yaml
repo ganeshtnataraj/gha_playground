@@ -1,0 +1,22 @@
+name: hello                      # name shown in the Actions tab
+
+on: push                         # EVENT: run on every push to any branch
+
+jobs:
+  say-hi:                        # JOB id (your choice of name)
+    runs-on: ubuntu-latest       # RUNNER: a fresh Ubuntu VM
+    steps:
+      - uses: actions/checkout@v4          # ACTION: copy my repo onto the runner
+
+      - name: Greet                         # STEP with a shell command
+        run: |
+          echo "Hello from ${{ github.actor }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
+
+      - name: Look around the machine
+        run: |
+          uname -a          # which OS
+          whoami            # which user
+          pwd               # where am I
+          ls -la            # my repo files are here thanks to checkout
